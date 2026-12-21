@@ -2155,6 +2155,20 @@ function homeExperiences() {
   return slots.filter(Boolean);
 }
 
+function workExperiences() {
+  const assigned = experiences
+    .filter((experience) => normalizeFeaturedHomeSlot(experience.homeSlot) !== "hidden")
+    .sort((first, second) => {
+      const firstSlot = Number(normalizeFeaturedHomeSlot(first.homeSlot));
+      const secondSlot = Number(normalizeFeaturedHomeSlot(second.homeSlot));
+      const firstRank = Number.isFinite(firstSlot) && firstSlot > 0 ? firstSlot : Number.POSITIVE_INFINITY;
+      const secondRank = Number.isFinite(secondSlot) && secondSlot > 0 ? secondSlot : Number.POSITIVE_INFINITY;
+      return firstRank - secondRank;
+    });
+  const hidden = experiences.filter((experience) => normalizeFeaturedHomeSlot(experience.homeSlot) === "hidden");
+  return [...assigned, ...hidden];
+}
+
 function renderFeaturedFilters(target = document.getElementById("home-featured-filters")) {
   if (!target) return;
   const filters = featuredFilters();
@@ -2248,7 +2262,7 @@ function runTypewriter() {
 function setupWork() {
   setText(".dashboard-hero .eyebrow", state.siteContent.work.eyebrow, "work.eyebrow");
   setText(".dashboard-hero h1", state.siteContent.work.headline, "work.headline");
-  document.getElementById("experience-grid").innerHTML = experiences.map((experience, index) => experienceCard(experience, index)).join("");
+  document.getElementById("experience-grid").innerHTML = workExperiences().map((experience, index) => experienceCard(experience, index)).join("");
 }
 
 function renderFeaturedPageFilters() {
