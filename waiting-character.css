@@ -1,0 +1,7 @@
+.nav-walker.is-watching {
+  transform: translateX(-50%);
+  background-image: url("assets/animations/designer-waiting.png");
+  background-size: auto 55px;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
