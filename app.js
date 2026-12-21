@@ -1897,14 +1897,14 @@ function featuredProjectCard(product) {
   `;
 }
 
-function experienceCard(experience) {
+function experienceCard(experience, index) {
   const count = projectsForExperience(experience.id).length;
   const image = experience.image
     ? `<img src="${escapeHtml(experience.image)}" alt="${escapeHtml(experience.company)} work experience image" style="${imageStyle(experience)}" loading="lazy" decoding="async">`
     : "";
   return `
     <a class="experience-card" href="#/experience/${experience.id}" style="--experience-accent: ${experience.accent}">
-      <span class="experience-number">${String(experiences.indexOf(experience) + 1).padStart(2, "0")}</span>
+      <span class="experience-number">${String(index + 1).padStart(2, "0")}</span>
       <div class="experience-cover ${image ? "has-image" : ""}">
         ${image}
         <span>${breakableHtml(experience.company)}</span>
@@ -2057,7 +2057,7 @@ function setupHome() {
 
   const homeExperienceItems = homeExperiences();
   document.getElementById("home-experience-grid").innerHTML = homeExperienceItems.length
-    ? homeExperienceItems.map(experienceCard).join("")
+    ? homeExperienceItems.map((experience, index) => experienceCard(experience, index)).join("")
     : `<div class="empty-state"><strong>No work experience cards selected for home yet.</strong></div>`;
   if (workViewAll) workViewAll.hidden = experiences.length <= 3;
   setupHomeSectionTracking();
@@ -2248,7 +2248,7 @@ function runTypewriter() {
 function setupWork() {
   setText(".dashboard-hero .eyebrow", state.siteContent.work.eyebrow, "work.eyebrow");
   setText(".dashboard-hero h1", state.siteContent.work.headline, "work.headline");
-  document.getElementById("experience-grid").innerHTML = experiences.map(experienceCard).join("");
+  document.getElementById("experience-grid").innerHTML = experiences.map((experience, index) => experienceCard(experience, index)).join("");
 }
 
 function renderFeaturedPageFilters() {
