@@ -1538,29 +1538,6 @@ h3 {
   box-shadow: 4px 4px 0 var(--yellow);
 }
 
-.experience-pop-icon {
-  position: absolute;
-  right: -4px;
-  bottom: 92px;
-  z-index: 4;
-  font-size: 42px;
-  line-height: 1;
-  filter: drop-shadow(3px 4px 0 rgba(22, 18, 15, 0.18));
-  transform: translateY(22px) rotate(8deg);
-  transform-origin: bottom center;
-  transition: transform 180ms ease;
-  animation: experience-pop 3.2s ease-in-out infinite;
-}
-
-.experience-card:hover .experience-pop-icon {
-  transform: translateY(0) rotate(-8deg) scale(1.08);
-}
-
-@keyframes experience-pop {
-  0%, 100% { transform: translateY(22px) rotate(8deg); }
-  50% { transform: translateY(4px) rotate(-4deg); }
-}
-
 .experience-cover {
   position: relative;
   display: grid;
