@@ -1905,6 +1905,7 @@ function experienceCard(experience, index) {
   return `
     <a class="experience-card" href="#/experience/${experience.id}" style="--experience-accent: ${experience.accent}">
       <span class="experience-number">${String(index + 1).padStart(2, "0")}</span>
+      <span class="experience-pop-icon" aria-hidden="true">👩‍🎨</span>
       <div class="experience-cover ${image ? "has-image" : ""}">
         ${image}
         <span>${breakableHtml(experience.company)}</span>
